@@ -364,7 +364,7 @@ export const projects = [
     category: "ai",
     featured: true,
     url: "https://github.com/jcestefania/NLP_ChatBot",
-    image: (process.env.PUBLIC_URL || "") + "/projects_images/chatbot.png",
+    image: (process.env.PUBLIC_URL || "") + "/projects_images/chatbot.jpg",
     tags: ["Python", "RAG", "Llama 3.2", "Ollama", "ChromaDB", "Docker"],
     date: { es: "2026", en: "2026" },
     title: {
@@ -391,7 +391,7 @@ export const projects = [
     category: "iot",
     featured: true,
     url: "https://github.com/jcestefania/pressure-sensor-seat",
-    image: (process.env.PUBLIC_URL || "") + "/projects_images/tfg.png",
+    image: (process.env.PUBLIC_URL || "") + "/projects_images/tfg.jpg",
     tags: ["C/C++", "ESP32", "IoT", "Arduino", "Google Cloud API"],
     date: { es: "TFG · 9,6/10 MH", en: "B.Sc. Thesis · 9.6/10 Honors" },
     title: {
