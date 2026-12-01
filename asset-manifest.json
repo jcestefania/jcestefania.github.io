@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.553e259b.css",
-    "main.js": "/static/js/main.bc2c3e09.js",
+    "main.js": "/static/js/main.5a87379f.js",
     "static/media/image.png": "/static/media/image.fc16b6e48ecd6d223453.png",
     "static/media/aws.png": "/static/media/aws.0d3f2dbfe8365b9e74c7.png",
     "static/media/uc3m.png": "/static/media/uc3m.c552ffc9837eb9ae3cf1.png",
@@ -9,10 +9,10 @@
     "static/media/tecnicas-reunidas.png": "/static/media/tecnicas-reunidas.b4dc210a364a851ef085.png",
     "index.html": "/index.html",
     "main.553e259b.css.map": "/static/css/main.553e259b.css.map",
-    "main.bc2c3e09.js.map": "/static/js/main.bc2c3e09.js.map"
+    "main.5a87379f.js.map": "/static/js/main.5a87379f.js.map"
   },
   "entrypoints": [
     "static/css/main.553e259b.css",
-    "static/js/main.bc2c3e09.js"
+    "static/js/main.5a87379f.js"
   ]
 }
