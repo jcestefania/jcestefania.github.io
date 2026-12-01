@@ -1,18 +1,46 @@
-/* Footer.css */
-.footer {
-  padding-top: 2rem;
-  border-top: 1px solid var(--border-color);
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.site-footer {
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
 }
 
-@media (max-width: 640px) {
-  .footer {
-    flex-direction: column;
-    gap: 0.5rem;
-    text-align: center;
-  }
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.footer-inner p {
+  margin: 0;
+}
+
+.footer-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.footer-sep {
+  opacity: 0.5;
+}
+
+.last-updated {
+  font-size: 0.84rem;
+}
+
+.back-top {
+  transition: color var(--transition);
+}
+
+.back-top:hover {
+  color: var(--accent);
 }

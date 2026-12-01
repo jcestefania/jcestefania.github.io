@@ -1,130 +1,125 @@
-import React from "react";
+import React, { useState } from "react";
+import { projects } from "../data/portfolioData";
 import "./styles/Portfolio.css";
 
-const GithubIcon = () => (
+const ExternalArrowIcon = () => (
   <svg
-    width="20"
-    height="20"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
     strokeWidth="2"
     strokeLinecap="round"
     strokeLinejoin="round"
+    aria-hidden="true"
   >
-    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-  </svg>
-);
-const CodeIcon = () => (
-  <svg
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <polyline points="16 18 22 12 16 6"></polyline>
-    <polyline points="8 6 2 12 8 18"></polyline>
+    <line x1="7" y1="17" x2="17" y2="7" />
+    <polyline points="7 7 17 7 17 17" />
   </svg>
 );
 
-const projects = [
-  {
-    title: "UAV Search & Rescue - Enrutamiento Inteligente",
-    description:
-      "Planificación autónoma de rutas para drones en búsqueda y rescate sobre mapas vectorizados de OpenStreetMap. Combina modelos probabilísticos de dispersión (Koester) y metaheurísticas bioinspiradas (ABC, BHA, ACO) logrando hasta 7x más éxito de detección. Trabajo de Fin de Máster (Sobresaliente 9.6/10).",
-    tags: [
-      { name: "Python", color: "yellow" },
-      { name: "Bio-Inspired AI", color: "purple" },
-      { name: "Robotics / UAV", color: "blue" },
-      { name: "GIS / OSM", color: "green" },
-    ],
-    image: process.env.PUBLIC_URL + "/projects_images/uav-sar.jpg",
-    repo: "https://github.com/jcestefania/uav-search-and-rescue",
-  },
-  {
-    title: "Pressure Sensor Seat - IoT Monitor",
-    description:
-      "Sistema de monitorización inteligente con IoT. Trabajo de Fin de Grado (Matrícula de Honor 9.6/10). Hardware y software para análisis postural en tiempo real.",
-    tags: [
-      { name: "IoT", color: "green" },
-      { name: "C/C++", color: "blue" },
-      { name: "Arduino", color: "white" },
-    ],
-    // Correct filename: tfg.png, using PUBLIC_URL
-    image: process.env.PUBLIC_URL + "/projects_images/tfg.png",
-    repo: "https://github.com/jcestefania/pressure-sensor-seat",
-  },
-  {
-    title: "NLP Chef Chatbot",
-    description:
-      "Asistente culinario inteligente basado en Procesamiento de Lenguaje Natural. Recomienda recetas y resuelve dudas gastronómicas usando modelos de IA.",
-    tags: [
-      { name: "Python", color: "yellow" },
-      { name: "NLP", color: "purple" },
-      { name: "Machine Learning", color: "blue" },
-    ],
-    // Correct filename: chatbot.png, using PUBLIC_URL
-    image: process.env.PUBLIC_URL + "/projects_images/chatbot.png",
-    repo: "https://github.com/jcestefania/NLP_ChatBot",
-  },
-];
+function Portfolio({ lang, t }) {
+  const [filter, setFilter] = useState("all");
 
-function Portfolio() {
+  const filters = [
+    { id: "all", label: t.projects.filterAll },
+    { id: "ai", label: t.projects.filterAi },
+    { id: "iot", label: t.projects.filterIot },
+  ];
+
+  const visibleProjects =
+    filter === "all"
+      ? projects
+      : projects.filter((project) => project.category === filter);
+
   return (
-    <section id="portfolio" className="portfolio">
-      <h2>
-        <CodeIcon />
-        Proyectos
-      </h2>
-      <div className="portfolio-grid">
-        {projects.map((project, index) => (
-          <article key={index} className="project-card">
-            <div className="project-image">
-              {/* Fallback to placeholder if image fails to load (optional, handled by browser's broken icon usually) */}
-              <img
-                src={project.image}
-                alt={project.title}
-                loading="lazy"
-                onError={(e) => {
-                  e.target.onerror = null;
-                  e.target.src =
-                    "https://via.placeholder.com/600x338/1e293b/ffffff?text=Image+Not+Found";
-                }}
-              />
-            </div>
+    <section id="projects" className="section section-alt">
+      <div className="container">
+        <div className="section-header">
+          <div>
+            <p className="section-eyebrow">{t.projects.eyebrow}</p>
+            <h2 className="section-title">{t.projects.title}</h2>
+          </div>
 
-            <div className="project-content">
-              <h3>{project.title}</h3>
+          <div
+            className="filter-bar"
+            role="tablist"
+            aria-label={
+              lang === "es"
+                ? "Filtrar proyectos por categoría"
+                : "Filter projects by category"
+            }
+          >
+            {filters.map((item) => {
+              const isActive = filter === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  className={`filter-btn ${isActive ? "active" : ""}`}
+                  onClick={() => setFilter(item.id)}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
-              <div className="project-tags">
-                {project.tags.map((tag, idx) => (
-                  <span key={idx} className="tag-pill">
-                    {tag.name}
-                  </span>
-                ))}
+        <div className="projects-grid" aria-live="polite">
+          {visibleProjects.map((project) => (
+            <article key={project.id} className="project-card">
+              {project.image && (
+                <div className="project-thumb">
+                  <img
+                    src={project.image}
+                    alt={project.title[lang]}
+                    loading="lazy"
+                  />
+                </div>
+              )}
+
+              <div className="project-top">
+                <div className="project-badges">
+                  {project.featured && (
+                    <span className="featured-badge">{t.projects.featured}</span>
+                  )}
+                </div>
+                <span className="project-date">{project.date[lang]}</span>
               </div>
 
-              <p className="project-desc">{project.description}</p>
+              <h3 className="project-title">{project.title[lang]}</h3>
+              <p className="project-desc">{project.description[lang]}</p>
 
-              <div className="project-links">
+              <ul className="project-highlights">
+                {project.highlights[lang].map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+
+              <div className="project-footer">
+                <div className="tag-list">
+                  {project.tags.map((tag) => (
+                    <span key={tag} className="tag">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
                 <a
-                  href={project.repo}
+                  href={project.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-project"
+                  className="project-link"
                 >
-                  <GithubIcon />
-                  Code
+                  <span>{t.projects.viewCode}</span>
+                  <ExternalArrowIcon />
                 </a>
-                {/* Preview button removed as requested */}
               </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
