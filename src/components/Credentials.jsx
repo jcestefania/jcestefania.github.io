@@ -65,7 +65,7 @@ function Credentials({ t }) {
             <h3>{c.languagesTitle}</h3>
             <ul className="language-list">
               {c.languages.map((langItem) => (
-                <li key={langItem.name} className="language-item">
+                <li key={langItem.flag} className="language-item">
                   <div className="language-name">
                     <FlagIcon country={langItem.flag} />
                     <span>{langItem.name}</span>

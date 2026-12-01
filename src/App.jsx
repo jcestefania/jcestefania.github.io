@@ -42,7 +42,7 @@ function App() {
   }, [lang, t.pageTitle]);
 
   useEffect(() => {
-    const items = document.querySelectorAll(".reveal");
+    const items = Array.from(document.querySelectorAll(".reveal"));
     if (!("IntersectionObserver" in window)) {
       items.forEach((el) => el.classList.add("is-visible"));
       return;
@@ -57,12 +57,21 @@ function App() {
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.02 }
     );
 
-    items.forEach((el) => observer.observe(el));
+    items.forEach((el) => {
+      if (el.classList.contains("is-visible")) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight) {
+        el.classList.add("is-visible");
+      } else {
+        observer.observe(el);
+      }
+    });
+
     return () => observer.disconnect();
-  }, []);
+  }, [lang]);
 
   const toggleTheme = () => {
     setTheme((prev) => (prev === "dark" ? "light" : "dark"));

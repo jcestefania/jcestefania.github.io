@@ -15,8 +15,8 @@ function Education({ t }) {
         </div>
 
         <div className="timeline">
-          {ed.items.map((item) => (
-            <article key={item.title} className="timeline-item reveal">
+          {ed.items.map((item, idx) => (
+            <article key={idx} className="timeline-item reveal">
               <div className="timeline-dot" aria-hidden="true" />
               <div className="timeline-card">
                 <div className="timeline-card-header">
