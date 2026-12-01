@@ -87,13 +87,13 @@ function App() {
       />
 
       <main id="main-content">
-        <Hero t={t} />
+        <Hero lang={lang} t={t} />
         <Experience t={t} />
         <Education t={t} />
         <Portfolio lang={lang} t={t} />
         <Credentials t={t} />
         <Skills t={t} />
-        <ContactForm t={t} />
+        <ContactForm lang={lang} t={t} />
       </main>
 
       <Footer lang={lang} t={t} />

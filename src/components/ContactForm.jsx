@@ -2,7 +2,8 @@ import React, { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import {
   CONTACT_EMAIL,
-  CV_URL,
+  CV_FILENAMES,
+  CV_URLS,
   GITHUB_URL,
   LINKEDIN_URL,
 } from "../data/portfolioData";
@@ -36,7 +37,7 @@ const DownloadIcon = () => (
   </svg>
 );
 
-function ContactForm({ t }) {
+function ContactForm({ lang, t }) {
   const form = useRef(null);
   const [copied, setCopied] = useState(false);
   const [sending, setSending] = useState(false);
@@ -121,8 +122,8 @@ function ContactForm({ t }) {
                   <span>GitHub</span>
                 </a>
                 <a
-                  href={CV_URL}
-                  download="CV_JuanCarlos_Estefania_Ovejero.pdf"
+                  href={CV_URLS[lang]}
+                  download={CV_FILENAMES[lang]}
                   className="btn btn-secondary"
                 >
                   <DownloadIcon />

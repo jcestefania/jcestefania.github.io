@@ -2,7 +2,8 @@ import React from "react";
 import profilePhoto from "../assets/img/image.png";
 import {
   CONTACT_EMAIL,
-  CV_URL,
+  CV_FILENAMES,
+  CV_URLS,
   GITHUB_URL,
   LINKEDIN_URL,
 } from "../data/portfolioData";
@@ -66,7 +67,7 @@ const MailIcon = () => (
   </svg>
 );
 
-function Hero({ t }) {
+function Hero({ lang, t }) {
   return (
     <section id="top" className="hero">
       <div className="hero-glow" aria-hidden="true" />
@@ -84,8 +85,8 @@ function Hero({ t }) {
 
             <div className="hero-actions">
               <a
-                href={CV_URL}
-                download="CV_JuanCarlos_Estefania_Ovejero.pdf"
+                href={CV_URLS[lang]}
+                download={CV_FILENAMES[lang]}
                 className="btn btn-primary"
               >
                 <DownloadIcon />

@@ -7,8 +7,14 @@ export const CONTACT_EMAIL = "juancarloseovejero@gmail.com";
 export const GITHUB_URL = "https://github.com/jcestefania";
 export const LINKEDIN_URL =
   "https://www.linkedin.com/in/juan-carlos-estefan%C3%ADa-ovejero-b4b8862b3/";
-export const CV_URL =
-  (process.env.PUBLIC_URL || "") + "/cv/JuanCarlos_Estefania_CV.pdf";
+export const CV_URLS = {
+  es: (process.env.PUBLIC_URL || "") + "/cv/JuanCarlos_Estefania_CV.pdf",
+  en: (process.env.PUBLIC_URL || "") + "/cv/JuanCarlos_Estefania_CV_EN.pdf",
+};
+export const CV_FILENAMES = {
+  es: "CV_JuanCarlos_Estefania_Ovejero_ES.pdf",
+  en: "CV_JuanCarlos_Estefania_Ovejero_EN.pdf",
+};
 
 export const translations = {
   es: {
